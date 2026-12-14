@@ -1,0 +1,15 @@
+﻿field,issue_type,count
+canonical_id,missing_or_null_in_raw_source,1713
+base_price,missing_or_null_in_raw_source,229
+currency,missing_or_null_in_raw_source,213
+stock_status,missing_or_null_in_raw_source,131
+stock_quantity,missing_or_null_in_raw_source,377
+rating,missing_or_null_in_raw_source,1779
+reviews_count,missing_or_null_in_raw_source,1779
+description,missing_or_null_in_raw_source,1021
+comments,missing_or_null_in_raw_source,1771
+brand_metadata_unavailable,empty_or_unavailable_content,1143
+images,empty_or_unavailable_content,219
+technical_codes,empty_or_unavailable_content,300
+faq,empty_or_unavailable_content,1833
+table_of_contents,empty_or_unavailable_content,1833

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>داشبورد تحلیل تجارت الکترونیک | روبراه سرویس</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-lockup">
+        <div class="brand-mark">R</div>
+        <div>
+          <div class="brand-name">روبراه سرویس</div>
+          <div class="brand-caption">E-commerce Intelligence</div>
+        </div>
+      </div>
+      <div class="sidebar-label">فضای تحلیل</div>
+      <nav class="side-nav" aria-label="ناوبری داشبورد">
+        <a class="nav-link active" href="#overview"><span class="nav-icon">▦</span><span>نمای کلی</span></a>
+        <a class="nav-link" href="#pricing"><span class="nav-icon">◷</span><span>تحلیل قیمت</span></a>
+        <a class="nav-link" href="#statistics"><span class="nav-icon">∑</span><span>مقایسه آماری</span></a>
+        <a class="nav-link" href="#inventory"><span class="nav-icon">▤</span><span>وضعیت موجودی</span></a>
+        <a class="nav-link" href="#products"><span class="nav-icon">▣</span><span>کاوش محصولات</span></a>
+        <a class="nav-link" href="#quality"><span class="nav-icon">✓</span><span>کیفیت داده‌ها</span></a>
+        <a class="nav-link" href="#duplicates"><span class="nav-icon">≋</span><span>ممیزی تکراری‌ها</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="source-card">
+          <span class="source-dot"></span>
+          <div>
+            <strong>منبع داده</strong>
+            <small>roberahservice.com</small>
+          </div>
+        </div>
+        <div class="sidebar-version">نسخه داشبورد ۱.۲ · shadcn</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-right">
+          <button class="icon-button mobile-menu" id="menuToggle" aria-label="باز کردن منو">☰</button>
+          <div class="breadcrumb">تحلیل داده‌ها <span>/</span> <b>داشبورد محصولات</b></div>
+        </div>
+        <div class="topbar-left">
+          <div class="data-status"><span class="status-pulse"></span><span>داده‌ها بارگذاری شده‌اند</span></div>
+          <button class="button button-quiet" id="refreshBtn" title="بازخوانی داشبورد">↻ <span>بازخوانی</span></button>
+          <button class="button button-primary" id="exportAllBtn">↓ <span>خروجی CSV فیلترشده</span></button>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="page-intro" id="overview">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> گزارش هوشمند کاتالوگ</div>
+            <h1>داشبورد تحلیل تجارت الکترونیک</h1>
+            <p>نمایی یکپارچه از محصولات، قیمت‌گذاری، موجودی انبار و کیفیت اطلاعات کاتالوگ روبراه سرویس.</p>
+          </div>
+          <div class="report-meta">
+            <span class="meta-label">آخرین به‌روزرسانی داده</span>
+            <strong id="generatedAt">—</strong>
+            <span class="meta-source">نسخه <b id="dataVersion">—</b> · داده‌های استخراج‌شده</span>
+          </div>
+        </section>
+
+        <div class="notice-strip" id="loadNotice">
+          <span class="notice-icon">i</span>
+          <span>قیمت‌های ثبت‌شده بر حسب تومان هستند. محصولات فاقد قیمت یا دارای ارز نامشخص در محاسبات توزیع قیمت وارد نشده‌اند.</span>
+        </div>
+
+        <section class="kpi-grid" id="kpiGrid" aria-label="شاخص‌های کلیدی"></section>
+
+        <section class="section-block" aria-labelledby="overviewTitle">
+          <div class="section-heading">
+            <div><span class="section-kicker">01 / OVERVIEW</span><h2 id="overviewTitle">نمای کلی کاتالوگ</h2></div>
+            <span class="section-note">بر اساس ۱٬۸۳۳ رکورد محصول</span>
+          </div>
+          <div class="dashboard-grid grid-main">
+            <article class="panel panel-large" id="pricing">
+              <div class="panel-heading">
+                <div><h3>توزیع قیمت محصولات</h3><p>توزیع قیمت‌های مثبت در مقیاس لگاریتمی</p></div>
+                <span class="panel-tag">تومان</span>
+              </div>
+              <div id="priceHistogram" class="chart-area histogram-area"></div>
+              <div class="chart-footnote"><span class="legend-dot dot-blue"></span> قیمت مثبت <span class="footnote-muted">· مقیاس محور افقی: لگاریتمی</span></div>
+            </article>
+            <article class="panel">
+              <div class="panel-heading"><div><h3>وضعیت موجودی</h3><p>طبقه‌بندی وضعیت انبار محصولات</p></div><span class="panel-tag">محصول</span></div>
+              <div id="stockDonut" class="donut-wrap"></div>
+            </article>
+          </div>
+          <div class="dashboard-grid grid-two">
+            <article class="panel">
+              <div class="panel-heading"><div><h3>ترکیب دسته‌بندی‌ها</h3><p>تعداد محصولات در دسته‌های اصلی</p></div><span class="panel-tag">دسته‌بندی</span></div>
+              <div id="categoryBars" class="bar-chart"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-heading"><div><h3>توزیع برندها</h3><p>بر اساس گروه برند شناسایی‌شده</p></div><span class="panel-tag">برند</span></div>
+              <div id="brandBars" class="bar-chart"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section-block" aria-labelledby="pricingTitle">
+          <div class="section-heading">
+            <div><span class="section-kicker">02 / PRICING</span><h2 id="pricingTitle">تحلیل قیمت‌گذاری</h2></div>
+            <span class="section-note">فقط قیمت‌های استانداردشده به تومان</span>
+          </div>
+          <div class="price-summary-grid" id="priceSummary"></div>
+          <div class="price-anomaly-grid" id="priceAnomaly" aria-label="بررسی قیمت‌های مشکوک"></div>
+          <div class="dashboard-grid grid-two">
+            <article class="panel">
+              <div class="panel-heading"><div><h3>وضعیت ثبت قیمت</h3><p>تفکیک قیمت مثبت، صفر و ثبت‌نشده</p></div></div>
+              <div id="priceStatusDonut" class="donut-wrap"></div>
+            </article>
+            <article class="panel insight-panel">
+              <div class="panel-heading"><div><h3>نکات کلیدی قیمت‌گذاری</h3><p>برداشت‌های مستقیم از داده‌های موجود</p></div></div>
+              <div id="priceInsights" class="insight-list"></div>
+            </article>
+          </div>
+        </section>
+
+
+        <section class="section-block" aria-labelledby="statisticsTitle" id="statistics">
+          <div class="section-heading">
+            <div><span class="section-kicker">03 / STATISTICAL COMPARISON</span><h2 id="statisticsTitle">مقایسه آماری قیمت‌ها</h2></div>
+            <span class="section-note">آزمون ناپارامتری Mann–Whitney U</span>
+          </div>
+          <article class="panel">
+            <div class="panel-heading"><div><h3>مقایسه کلی گروه عنوان بوش و بدون بوش</h3><p>دو سناریو: تمام قیمت‌های مثبت و تحلیل حساسیت با حذف قیمت دقیقاً ۱٬۰۰۰ تومان</p></div><span class="panel-tag">مقایسه کلی</span></div>
+            <div class="table-wrap">
+              <table class="analysis-table">
+                <thead><tr><th>سناریو</th><th>تعداد بوش</th><th>تعداد بدون بوش</th><th>میانه بوش</th><th>میانه بدون بوش</th><th>U</th><th>p-value</th><th>Rank-biserial</th></tr></thead>
+                <tbody id="overallTestTable"></tbody>
+              </table>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><div><h3>مقایسه درون دسته‌بندی</h3><p>مقایسه فقط در دسته‌هایی که هر دو گروه عنوانی حضور دارند</p></div><span class="panel-tag">Holm adjusted</span></div>
+            <div class="table-wrap">
+              <table class="analysis-table">
+                <thead><tr><th>سناریو</th><th>دسته‌بندی</th><th>تعداد بوش</th><th>تعداد بدون بوش</th><th>میانه بوش</th><th>میانه بدون بوش</th><th>p-value</th><th>p تعدیل‌شده</th><th>Rank-biserial</th></tr></thead>
+                <tbody id="withinCategoryTable"></tbody>
+              </table>
+            </div>
+          </article>
+          <div class="method-note" id="statisticsMethodNote"></div>
+        </section>
+
+        <section class="section-block" aria-labelledby="inventoryTitle" id="inventory">
+          <div class="section-heading">
+            <div><span class="section-kicker">04 / INVENTORY</span><h2 id="inventoryTitle">تحلیل موجودی انبار</h2></div>
+            <span class="section-note">تفکیک موجودی تأییدشده از وضعیت ناقص</span>
+          </div>
+          <div class="inventory-callout" id="inventoryCallout"></div>
+          <div class="dashboard-grid grid-two">
+            <article class="panel">
+              <div class="panel-heading"><div><h3>تشخیص وضعیت موجودی</h3><p>بر اساس وضعیت و تعداد ثبت‌شده</p></div></div>
+              <div id="inventoryDiagnosis" class="diagnosis-list"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-heading"><div><h3>جمع‌بندی مدیریتی</h3><p>موارد نیازمند پیگیری</p></div></div>
+              <div id="inventoryInsights" class="insight-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section-block" aria-labelledby="productsTitle" id="products">
+          <div class="section-heading">
+            <div><span class="section-kicker">05 / PRODUCT EXPLORER</span><h2 id="productsTitle">کاوش محصولات</h2></div>
+            <span class="section-note" id="productResultCount">—</span>
+          </div>
+          <article class="panel product-panel">
+            <div class="filter-toolbar">
+              <div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="جست‌وجوی نام محصول، کد فنی، دسته‌بندی یا برند..." autocomplete="off"></div>
+              <select id="categoryFilter" aria-label="فیلتر دسته‌بندی"><option value="">همه دسته‌بندی‌ها</option></select>
+              <select id="brandFilter" aria-label="فیلتر برند"><option value="">همه برندها</option></select>
+              <select id="stockFilter" aria-label="فیلتر موجودی"><option value="">همه وضعیت‌های موجودی</option><option value="موجود">موجود</option><option value="ناموجود">ناموجود</option><option value="نامشخص">نامشخص</option></select>
+              <select id="priceFilter" aria-label="فیلتر قیمت"><option value="">همه وضعیت‌های قیمت</option><option value="Positive price">قیمت مثبت</option><option value="Zero price">قیمت صفر</option><option value="Missing price">بدون قیمت</option></select>
+              <select id="sortFilter" aria-label="مرتب‌سازی محصولات"><option value="title-asc">مرتب‌سازی: نام محصول</option><option value="price-desc">بیشترین قیمت</option><option value="price-asc">کمترین قیمت</option><option value="stock-desc">بیشترین موجودی</option></select>
+            </div>
+            <div class="table-meta"><span id="activeFilterLabel">نمایش همه محصولات</span><button class="text-button" id="clearFilters">پاک‌کردن فیلترها ×</button></div>
+            <div class="table-wrap">
+              <table class="products-table">
+                <thead><tr><th>محصول</th><th>دسته‌بندی</th><th>برند</th><th>قیمت</th><th>موجودی</th><th>کد فنی</th><th></th></tr></thead>
+                <tbody id="productsBody"><tr><td colspan="7" class="empty-state">در حال آماده‌سازی محصولات…</td></tr></tbody>
+              </table>
+            </div>
+            <div class="pagination-row"><span id="paginationInfo">—</span><div class="pagination-controls"><button id="prevPage" class="page-button" disabled>قبلی</button><span id="pageNumber">۱</span><button id="nextPage" class="page-button">بعدی</button></div></div>
+          </article>
+        </section>
+
+        <section class="section-block" aria-labelledby="qualityTitle" id="quality">
+          <div class="section-heading">
+            <div><span class="section-kicker">06 / DATA QUALITY</span><h2 id="qualityTitle">کیفیت و کامل‌بودن داده‌ها</h2></div>
+            <span class="section-note">وجود فیلدهای کلیدی در کاتالوگ</span>
+          </div>
+          <div class="dashboard-grid grid-two">
+            <article class="panel">
+              <div class="panel-heading"><div><h3>پوشش اطلاعات محصولات</h3><p>سهم محصولات دارای اطلاعات قابل استفاده</p></div></div>
+              <div id="qualityBars" class="quality-bars"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-heading"><div><h3>فیلدهای دارای مقدار خالی</h3><p>تعداد مقادیر تهی در فیلدهای منتخب</p></div></div>
+              <div id="missingFields" class="missing-list"></div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid grid-two quality-extra-grid">
+            <article class="panel">
+              <div class="panel-heading"><div><h3>محتوای خالی یا ثبت‌نشده</h3><p>آرایه خالی و نبود اطلاعات، جدا از مقدار Null گزارش می‌شود</p></div></div>
+              <div id="emptyContent" class="missing-list"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-heading"><div><h3>یادداشت‌های استانداردسازی</h3><p>تبدیل‌هایی که برای تحلیل و نمایش اعمال شده‌اند</p></div></div>
+              <div id="normalizationNotes" class="method-note compact-note"></div>
+            </article>
+          </div>
+          <div class="quality-footnote" id="qualityFootnote"></div>
+        </section>
+
+
+        <section class="section-block" aria-labelledby="duplicatesTitle" id="duplicates">
+          <div class="section-heading">
+            <div><span class="section-kicker">07 / DUPLICATE AUDIT</span><h2 id="duplicatesTitle">ممیزی عناوین تکراری</h2></div>
+            <span class="section-note">تکرار عنوان به‌تنهایی به معنی تکرار محصول نیست</span>
+          </div>
+          <div class="price-summary-grid duplicate-kpis" id="duplicateKpis"></div>
+          <article class="panel">
+            <div class="panel-heading">
+              <div><h3>گروه‌های عنوان تکراری</h3><p>طبقه‌بندی بر اساس کد فنی، قیمت، موجودی و تفاوت‌های متادیتا</p></div>
+              <div class="duplicate-actions">
+                <select id="duplicateClassFilter" aria-label="فیلتر طبقه‌بندی تکراری‌ها"><option value="">همه طبقه‌بندی‌ها</option></select>
+                <button class="button button-quiet" id="exportDuplicatesBtn">↓ خروجی CSV گروه‌ها</button>
+              </div>
+            </div>
+            <div class="table-wrap duplicate-table-wrap">
+              <table class="analysis-table">
+                <thead><tr><th>عنوان محصول</th><th>تعداد رکورد</th><th>تنوع دسته</th><th>تنوع کد فنی</th><th>تنوع قیمت</th><th>تنوع موجودی</th><th>نتیجه ممیزی</th></tr></thead>
+                <tbody id="duplicateGroupsBody"></tbody>
+              </table>
+            </div>
+            <div class="table-meta"><span id="duplicateResultCount">—</span><span class="footnote-muted">برای حذف محصول، بررسی دستی شناسه و صفحه محصول الزامی است.</span></div>
+          </article>
+        </section>
+
+        <footer class="footer"><span>روبراه سرویس · داشبورد تحلیل تجارت الکترونیک</span><span>HTML · CSS · JavaScript · shadcn-inspired UI</span></footer>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="product-dialog" id="productDialog">
+    <div class="dialog-header"><div><span class="section-kicker">PRODUCT DETAIL</span><h2 id="dialogTitle">جزئیات محصول</h2></div><button class="dialog-close" id="dialogClose" aria-label="بستن">×</button></div>
+    <div id="dialogContent" class="dialog-content"></div>
+  </dialog>
+
+  <script src="data/dashboard_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+﻿scenario_key,scenario,category,bosch_n,non_bosch_n,bosch_median,non_bosch_median,median_difference_bosch_minus_non_bosch,mann_whitney_u,p_value,rank_biserial,test,holm_adjusted_p_value_within_scenario
+all_positive,تمام قیمت‌های مثبت,لوازم خانگی بزرگ,533,182,780000.0,1000.0,779000.0,61376.0,2.768058065457169e-08,0.2654062635300909,"Mann–Whitney U, two-sided, asymptotic",5.536116130914338e-08
+all_positive,تمام قیمت‌های مثبت,لوازم خانگی کوچک,479,21,1000000.0,1500000.0,-500000.0,4866.5,0.8017979780066244,-0.032408788149915546,"Mann–Whitney U, two-sided, asymptotic",0.8017979780066244
+exclude_1000,حذف قیمت دقیقاً ۱٬۰۰۰ تومان,لوازم خانگی بزرگ,337,80,2300000.0,1200000.0,1100000.0,17006.0,0.0002744708378198818,0.26157270029673585,"Mann–Whitney U, two-sided, asymptotic",0.0005489416756397636
+exclude_1000,حذف قیمت دقیقاً ۱٬۰۰۰ تومان,لوازم خانگی کوچک,418,18,1417422.5,1575000.0,-157577.5,3521.0,0.645902027651353,-0.06406166932482726,"Mann–Whitney U, two-sided, asymptotic",0.645902027651353

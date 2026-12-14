@@ -1,0 +1,3 @@
+﻿scenario_key,scenario,bosch_n,non_bosch_n,bosch_median,non_bosch_median,median_difference_bosch_minus_non_bosch,mann_whitney_u,p_value,rank_biserial,test
+all_positive,تمام قیمت‌های مثبت,1023,241,900000.0,200000.0,700000.0,160261.5,2.0159452224406443e-13,0.3000693590976016,"Mann–Whitney U, two-sided, asymptotic"
+exclude_1000,حذف قیمت دقیقاً ۱٬۰۰۰ تومان,764,131,1675000.0,800000.0,875000.0,61976.5,1.2671215022454143e-05,0.23848966867831023,"Mann–Whitney U, two-sided, asymptotic"
