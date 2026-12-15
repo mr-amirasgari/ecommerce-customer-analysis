@@ -30,7 +30,7 @@ jobs:
       - name: Prepare site folder
         run: |
           mkdir -p _site
-          cp -r dashboard/* _site/
+          cp -r dashboard/. _site/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
