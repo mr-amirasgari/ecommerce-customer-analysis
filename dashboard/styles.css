@@ -582,3 +582,69 @@ a{color:inherit}
   .duplicate-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
   .footer{gap:5px}
 }
+/* ===== Mobile fixes ===== */
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+.main-content,
+.content-wrap,
+.dashboard-grid,
+.panel {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 600px) {
+  /* کارت‌های KPI: یک ستونه برای جا شدن اعداد بلند */
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kpi-value {
+    font-size: 20px;
+    word-break: break-word;
+  }
+
+  /* خلاصه قیمت: یک ستونه */
+  .price-summary-grid,
+  .price-anomaly-grid,
+  .duplicate-kpis {
+    grid-template-columns: 1fr;
+  }
+
+  /* نوار میله‌ای: برچسب بالای نوار */
+  .bar-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .bar-value {
+    text-align: right;
+  }
+
+  /* نمودار دونات: کوچک‌تر و وسط */
+  .donut-wrap {
+    flex-direction: column;
+  }
+
+  .donut-chart {
+    width: 120px;
+    height: 120px;
+  }
+
+  /* فیلترها: یک ستونه */
+  .filter-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .search-box {
+    grid-column: span 1;
+  }
+
+  /* هدر کوچک‌تر */
+  .page-intro h1 {
+    font-size: 18px;
+  }
+}
