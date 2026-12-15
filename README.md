@@ -169,7 +169,7 @@ ecommerce-customer-analysis/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Ferferbina/ecommerce-customer-analysis.git
+git clone https://github.com/mr-amirasgari/ecommerce-customer-analysis.git
 
 cd ecommerce-customer-analysis
 ```
